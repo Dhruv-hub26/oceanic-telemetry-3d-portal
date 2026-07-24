@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🌊 OCEANIC TELEMETRY // DEEP SEA 3D EXPLORER Portal
 
-## Getting Started
+An ultra-premium, interactive 3D underwater simulation and oceanography telemetry portal engineered for the Pacific Bluefin & Yellowfin Tuna. Built using **Next.js 15 (App Router), React, Three.js (React Three Fiber & Drei), Framer Motion, Tailwind CSS, and Web Audio API**.
 
-First, run the development server:
+![Next.js 15](https://img.shields.io/badge/NEXT.JS-v15-black?style=flat-spacing&logo=next.js)
+![Three.js](https://img.shields.io/badge/THREEJS-r160-00E5FF?style=flat-spacing&logo=three.js&logoColor=black)
+![WebGL Canvas](https://img.shields.io/badge/WEBGL-60FPS-emerald?style=flat-spacing)
 
-```bash
+---
+
+## ⚡ CORE PIPELINE FEATURES
+
+* **Live 3D Hydrodynamic Physics:** Real-time lateral tail undulation (sine-wave mechanics), yaw/roll pitch stabilization, and procedural swimming motion applied to high-fidelity GLB models.
+* **Volumetric Ocean Environment:** Deep-sea caustics light projection, underwater volumetric fog, glowing bioluminescent plankton, and floating micro-bubble clouds.
+* **Multi-View Camera System:** Interactive switching between **Free Orbit Controls**, **Cinematic Tracking**, and **Abyss Tunnel Perspective**.
+* **Synthesized Undersea Audio:** Native Web Audio API configuration generating low-frequency brown-noise ocean rumbles and periodic sonar pings without external asset dependencies.
+* **Interactive Telemetry HUD:** Real-time metrics tracking burst velocity (75 km/h), mesopelagic dive limits (550m), warm-blooded body mass, and Rete Mirabile countercurrent vascular heating.
+* **Dynamic Chrono-Depth Slider:** Interactive depth gauge displaying water pressure (ATM), light penetration %, and marine biology zones from surface to midnight deep.
+
+---
+
+## 🛠️ TECH STACK ARCHITECTURE
+
+* **Framework:** Next.js 15 (App Router) + React
+* **3D & WebGL Matrix:** Three.js, `@react-three/fiber`, `@react-three/drei`
+* **Animations & UI Physics:** `framer-motion`
+* **Styling & Theme:** Tailwind CSS with custom Glassmorphism & Neon Cyan tokens
+* **Icons & Audio:** `lucide-react` + Web Audio API (Procedural Oscillators)
+
+---
+
+## 🚀 LOCAL DEVELOPMENT SETTINGS
+
+Follow these quick commands to spin up the local project environment:
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git](https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git)
+   cd YOUR_REPO_NAME
+Install exact node dependencies:
+
+Bash
+npm install
+Launch local Next.js workspace server:
+
+Bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Open in Browser:
+Navigate straight to http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+📦 PRODUCTION COMPILATION
+To generate a fully optimized static and server-rendered production build:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+npm run build# oceanic-telemetry-3d-portal
