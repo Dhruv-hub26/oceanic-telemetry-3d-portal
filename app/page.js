@@ -1,65 +1,107 @@
-import Image from "next/image";
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
+import OceanHUD from '@/components/ui/OceanHUD';
+import DepthInfoSection from '@/components/ui/DepthInfoSection';
+import SonarLoader from '@/components/SonarLoader';
+import { Anchor, Activity, Waves } from 'lucide-react';
+
+// Dynamically import Three.js Canvas to prevent SSR hydration mismatches
+const OceanCanvas = dynamic(() => import('@/components/3d/OceanCanvas'), {
+  ssr: false,
+  loading: () => <SonarLoader progress={45} />,
+});
 
 export default function Home() {
+  const [cameraMode, setCameraMode] = useState('ORBIT'); // ORBIT, CINEMATIC, TUNNEL
+  const [lightMode, setLightMode] = useState('BIOLUMINESCENT'); // BIOLUMINESCENT, DAYLIGHT, THERMAL
+  const [isWireframe, setIsWireframe] = useState(false);
+  const [isTurbo, setIsTurbo] = useState(false);
+  const [isAudioEnabled, setIsAudioEnabled] = useState(false);
+  const [isModelHovered, setIsModelHovered] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadProgress, setLoadProgress] = useState(15);
+
+  // Simulated progressive load for smooth user experience
+  useEffect(() => {
+    const timer1 = setTimeout(() => setLoadProgress(55), 400);
+    const timer2 = setTimeout(() => setLoadProgress(88), 900);
+    const timer3 = setTimeout(() => {
+      setLoadProgress(100);
+      setIsLoading(false);
+    }, 1400);
+
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+    };
+  }, []);
+
+  const handleResetView = () => {
+    setCameraMode('ORBIT');
+    setLightMode('BIOLUMINESCENT');
+    setIsWireframe(false);
+    setIsTurbo(false);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="relative min-h-screen bg-[#020813] text-[#e2f1ff] overflow-x-hidden selection:bg-[#00f2fe] selection:text-[#020813]">
+      {/* Fallback Sonar Loader */}
+      {isLoading && <SonarLoader progress={loadProgress} />}
+
+      {/* Hero 3D Viewport Container (100vh height) */}
+      <section className="relative w-full h-screen overflow-hidden">
+        {/* Background Deep Ocean Caustic Lighting Overlay */}
+        <div className="absolute inset-0 caustics-overlay z-10 pointer-events-none" />
+        {/* Subtle Dark Radial Vignette Overlay */}
+        <div className="absolute inset-0 pointer-events-none z-10 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(2,8,19,0.85)_100%)]" />
+
+        {/* Dynamic 3D Canvas */}
+        <OceanCanvas
+          cameraMode={cameraMode}
+          lightMode={lightMode}
+          isWireframe={isWireframe}
+          isTurbo={isTurbo}
+          onModelHover={setIsModelHovered}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        {/* Glassmorphic Overlay HUD */}
+        <OceanHUD
+          cameraMode={cameraMode}
+          setCameraMode={setCameraMode}
+          lightMode={lightMode}
+          setLightMode={setLightMode}
+          isWireframe={isWireframe}
+          setIsWireframe={setIsWireframe}
+          isTurbo={isTurbo}
+          setIsTurbo={setIsTurbo}
+          isAudioEnabled={isAudioEnabled}
+          setIsAudioEnabled={setIsAudioEnabled}
+          onResetView={handleResetView}
+        />
+      </section>
+
+      {/* Detailed Oceanography & Telemetry Section */}
+      <div id="telemetry-dashboard" className="relative z-30 bg-gradient-to-b from-[#020813] via-[#071328] to-[#020813] pt-8">
+        <DepthInfoSection />
+      </div>
+
+      {/* Footer */}
+      <footer className="w-full border-t border-slate-800/80 bg-[#020813] py-8 px-6 text-center text-xs font-mono text-slate-500 flex flex-col sm:flex-row justify-between items-center max-w-7xl mx-auto gap-4 z-30 relative">
+        <div className="flex items-center gap-2">
+          <Waves className="w-4 h-4 text-[#00f2fe]" />
+          <span>OCEANIC TELEMETRY // DEEP SEA EXPLORER</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div>
+          <span>PACIFIC BLUEFIN & YELLOWFIN TUNA 3D SIMULATION</span>
         </div>
-      </main>
-    </div>
+        <div className="flex items-center gap-1 text-[#00f2fe]/70">
+          <Activity className="w-3.5 h-3.5 animate-pulse" />
+          <span>60 FPS HYDRODYNAMICS</span>
+        </div>
+      </footer>
+    </main>
   );
 }

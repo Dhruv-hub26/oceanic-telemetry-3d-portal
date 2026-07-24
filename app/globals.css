@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-abyss: #020813;
+    --bg-navy: #071328;
+    --bg-ocean: #0b2240;
+    --cyan-glow: #00f2fe;
+    --aqua-electric: #00e5ff;
+    --blue-deep: #4facfe;
+    --text-primary: #e2f1ff;
+    --text-secondary: #8ab4f8;
+  }
+
+  body {
+    background-color: var(--bg-abyss);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom Utilities for Glassmorphism & Underwater Glows */
+.glass-panel {
+  background: rgba(7, 19, 40, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(2, 8, 19, 0.6), inset 0 0 16px rgba(0, 242, 254, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.25), inset 0 0 20px rgba(0, 242, 254, 0.12);
+}
+
+.glass-panel-active {
+  background: rgba(11, 34, 64, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 242, 254, 0.45);
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.25), inset 0 0 16px rgba(0, 229, 255, 0.1);
+}
+
+.glass-pill {
+  background: rgba(2, 8, 19, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.glow-cyan-text {
+  color: #00f2fe;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.6), 0 0 20px rgba(0, 242, 254, 0.3);
+}
+
+.glow-aqua-box {
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.3), inset 0 0 15px rgba(0, 242, 254, 0.2);
+}
+
+.sonar-radar-line {
+  background: conic-gradient(from 0deg at 50% 50%, rgba(0, 242, 254, 0.4) 0deg, rgba(0, 242, 254, 0) 60deg);
+  animation: sonarSweep 3s linear infinite;
+}
+
+@keyframes sonarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.caustics-overlay {
+  background-image: 
+    radial-gradient(ellipse at 50% 0%, rgba(0, 242, 254, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(79, 172, 254, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020813;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.6);
 }
